@@ -1,0 +1,29 @@
+name: Simple CI/CD Demo
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  job1:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hello
+        run: echo "Hello World"
+
+      - name: Welcome
+        run: echo "Welcome to Simple CI/CD"
+
+      - name: Show Directory
+        run: pwd
+
+  job2:
+    needs: job1
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hello
+        run: echo "Hello World"
+
+      - name: Done
+        run: echo "Job 2 runs only after Job 1 succeeds"
